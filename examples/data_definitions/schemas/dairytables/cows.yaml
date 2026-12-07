@@ -6,6 +6,7 @@
     their locations, movement, treatments and, ultimately, datasets produced using the cows as primary data
     elements.
   columns:
+    - $ref: columns/cowid.yaml
     - name: cadid
       type: text
       comment: This is the unique identifier given to the cow by the Canadian Government.
@@ -42,12 +43,19 @@
     - name: cowuniqueid
       comment: >-
         The PRIMARY KEY for this table is the unique set of the Canadian ID and the scheme type. In our case
-        all of the identifiers should have
-      type: PRIMARY KEY
-      ddl: PRIMARY KEY (cadid, cowschemeid)
+        all of the identifiers should have canadian government identifiers.
+      type: UNIQUE
+      ddl: UNIQUE (cadid, cowschemeid)
       columns:
       - cadid
       - cowschemeid
+    - name: cowprimarykey
+      comment: >-
+        The synthetic PRIMARY KEY for this table is a UUID that can be passed across tables and used for joins.
+      type: PRIMARY KEY
+      ddl: PRIMARY KEY (cadid, cowschemeid)
+      columns:
+      - cowid
     - name: damidvalid
       comment: A constraint to ensure that the dam ID is a valid ID based on the Canadian government ID scheme.
       type: CHECK

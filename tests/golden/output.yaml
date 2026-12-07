@@ -11,6 +11,12 @@ database:
     name: dairy
     tables:
     - columns:
+      - comment: The synthetic PRIMARY KEY for this table is a UUID that can be passed
+          across tables and used for joins.
+        default: uuidv7()
+        name: cowid
+        nullable: true
+        type: uuid
       - comment: This is the unique identifier given to the cow by the Canadian Government.
         default: null
         name: cadid
@@ -77,9 +83,18 @@ database:
         - cadid
         - cowschemeid
         comment: The PRIMARY KEY for this table is the unique set of the Canadian
-          ID and the scheme type. In our case all of the identifiers should have
-        ddl: PRIMARY KEY (cadid, cowschemeid)
+          ID and the scheme type. In our case all of the identifiers should have canadian
+          government identifiers.
+        ddl: UNIQUE (cadid, cowschemeid)
         name: cowuniqueid
+        references: null
+        type: UNIQUE
+      - columns:
+        - cowid
+        comment: The synthetic PRIMARY KEY for this table is a UUID that can be passed
+          across tables and used for joins.
+        ddl: PRIMARY KEY (cadid, cowschemeid)
+        name: cowprimarykey
         references: null
         type: PRIMARY KEY
       - columns:

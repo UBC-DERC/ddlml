@@ -1,0 +1,5 @@
+- name: cowid
+  type: uuid
+  comment: >-
+    The synthetic PRIMARY KEY for this table is a UUID that can be passed across tables and used for joins.
+  default: uuidv7()
