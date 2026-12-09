@@ -10,7 +10,7 @@
 # This writes the documentation to docs/database/ and the validated model to
 # output.yaml, both relative to the mounted folder.
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 COPY --from=ghcr.io/astral-sh/uv:0.13.8 /uv /bin/uv
 WORKDIR /app
 COPY . .
