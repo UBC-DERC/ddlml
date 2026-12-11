@@ -29,6 +29,7 @@
     - name: birthweight
       type: integer
       comment: The weight of the cow at birth.
+      x-units: kg
     - name: damid
       type: text
       comment: >-
