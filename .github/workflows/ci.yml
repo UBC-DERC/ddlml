@@ -69,7 +69,7 @@ jobs:
         run: uv run ddlml examples/data_definitions/dairymodel.yaml --docs docs --output "$RUNNER_TEMP/output.yaml"
       - name: Build static files
         id: build
-        run: uv run mkdocs build
+        run: uv run mkdocs build --strict
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@5f327015a708106f6f1b7c9a633901af30fe80cb # v5.0.0
         with:

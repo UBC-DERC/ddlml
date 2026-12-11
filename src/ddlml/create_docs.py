@@ -172,7 +172,7 @@ def constraintPrint(constraints: list[constraint_dict], schema_name: str = "") -
         rows.append(
             {
                 "name": c.name,
-                "type": c.type or "",
+                "type": c.type.value if c.type else "",
                 "ddl": c.ddl or "",
                 "reference": reference,
                 "comment": c.comment,
