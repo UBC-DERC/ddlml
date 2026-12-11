@@ -89,8 +89,7 @@ class constraint_dict(BaseModel):
     def _references_only_on_foreign_keys(self):
         if self.references is not None and self.type != ConstraintType.foreign_key:
             raise ValueError(
-                f"constraint '{self.name}' has a references block but is type "
-                f"{self.type!r}; only FOREIGN KEYs may reference another table."
+                f"constraint '{self.name}' has a references block but is type {self.type!r}; only FOREIGN KEYs may reference another table."
             )
         return self
 

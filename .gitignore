@@ -31,3 +31,4 @@ examples/**/output.yaml
 
 hooks/**/*.pyc
 /output.yaml
+.planning/
